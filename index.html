@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>剑游 · 凌虚</title>
+<meta name="theme-color" content="#142b34">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23133640'/%3E%3Cpath d='M6 26L14 13L28 4L19 18Z' fill='%23f2dbac'/%3E%3C/svg%3E">
+<style>@font-face{font-family:Song;src:url('./147016afff9493-serif.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Roman;src:url('./bfc79c126ec5ab-letter.woff2') format('woff2');font-display:swap}
+:root{--gold:#ffe4a9;--paper:#fffaf0;--edge:clamp(22px,3.16vw,80px);--low:clamp(23px,4.1vh,74px)}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}body{margin:0;overflow:hidden;background:#122a33;touch-action:none;color:var(--paper);font-family:Roman,Song,'SimSun',serif}
+body,#sky,main,section,.shade{position:fixed;inset:0;width:100%;height:100%}#sky{display:block;cursor:grab}#sky:active{cursor:grabbing}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;outline-offset:3px;text-shadow:inherit;transition:color .2s,background .25s,transform .2s;letter-spacing:inherit}button:hover{color:var(--gold)}
+main,section{pointer-events:none}button,input,#joy,.tools,#panel{pointer-events:auto}i,svg{display:block;font-style:normal}svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+main,#cinema,#photo,#message{text-shadow:0 1px 4px #081b20be,0 0 16px #06263488}
+strong,b,h1{font-weight:400}small{font-size:13px}
+.shade{background:linear-gradient(#081e3647,transparent 19%,transparent 75%,#07161d5e 100%),radial-gradient(ellipse 26% 15% at 2% 0,#0c294557,transparent)}
+#hud>*:not(.shade),.close{position:absolute}
+#region{left:var(--edge);top:var(--low);display:flex;align-items:center;gap:14px;text-align:left}
+.crest{width:57px;height:57px;color:var(--gold);filter:drop-shadow(0 1px 4px #0a263c80)}
+.crest svg{stroke-width:1.26}#region strong{display:block;font-size:clamp(23px,1.75vw,32px);letter-spacing:.18em;line-height:1.21}
+#region small{display:flex;align-items:center;font-size:12px;letter-spacing:.13em;margin-top:7px}
+#region small i{width:5px;height:5px;transform:rotate(45deg);background:var(--gold);margin:0 9px 0 2px}
+#compass{left:50%;transform:translateX(-50%);top:calc(var(--low) - 2px);width:min(28vw,480px);height:54px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 23%,#000 77%,transparent)}
+#ticks{position:absolute;top:0;height:31px;left:50%;border-bottom:1px solid #fff9;transition:opacity .2s}
+#ticks i{position:absolute;bottom:-1px;width:1px;height:5px;background:#fffb}#ticks b{position:absolute;font-size:14px;bottom:12px;transform:translateX(-50%)}
+#compass em{position:absolute;top:25px;left:50%;width:10px;height:10px;background:var(--gold);border:1px solid #523b1744;transform:translateX(-50%) rotate(45deg);box-shadow:0 0 0 2px #fff5,0 1px 8px #2225}
+.actions{right:var(--edge);top:calc(var(--low) + 4px);display:flex;gap:clamp(12px,1.02vw,24px)}
+.actions button,#touch button,.close{width:42px;height:42px;border:1px solid #fffa;border-radius:50%;box-shadow:inset 0 0 0 3px #1c314116,0 1px 6px #10253424;background:#10273842;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.actions button:hover,#tour:hover,#touch button:active{background:#0d334baf;border-color:var(--gold);transform:translateY(-2px)}
+.actions i{height:22px;width:22px}
+#status{bottom:var(--low);left:var(--edge);display:flex;align-items:center;gap:16px}
+#mode{width:88px;height:88px;border-radius:50%;position:relative;background:radial-gradient(ellipse at 55% 55%,#217c8cb5,#08273bc2 58%,transparent 60%);color:var(--gold);filter:drop-shadow(0 2px 6px #0b263455)}
+#mode:hover{transform:scale(1.06)}#form{width:66%;height:66%;position:absolute;left:17%;top:17%;color:#e0ffff;filter:drop-shadow(0 0 7px #66e5ff)}
+.gauge{stroke-width:1}.gauge path{fill:var(--gold)}#meter{stroke-width:3;transform-origin:50% 50%;transform:rotate(-90deg);stroke:#bcfeff}
+#mode kbd{position:absolute;bottom:0;right:-3px;border-color:#ffe4a9bb;background:#082939af}
+#numbers strong{font-size:22px;letter-spacing:.22em}#numbers div{display:flex;align-items:baseline;gap:5px;margin-top:5px}
+#numbers b{font-size:18px;font-variant-numeric:tabular-nums}#numbers div span{height:12px;border-right:1px solid #fff7;margin:0 7px}#numbers i{width:15px;height:15px;align-self:center}
+#numbers small{font-size:13px}kbd{display:inline-block;text-align:center;background:#0e263354;border:1px solid #fff9;border-radius:4px;min-width:22px;line-height:20px;height:22px;padding:0 6px;font:500 12px/20px 'Segoe UI',Song,sans-serif;color:white;letter-spacing:.035em;box-shadow:0 1px 3px #192a3c32}
+#tips{right:var(--edge);bottom:calc(var(--low) + 8px);font-size:13px;letter-spacing:.068em;text-align:right;line-height:2.55;transition:opacity .6s}
+#tips i{display:inline-block;width:16px;height:21px;vertical-align:middle;margin-right:2px}
+#tour{bottom:calc(var(--low) + 11px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:11px;border:1px solid #ffecbe99;background:linear-gradient(115deg,#0922318c,#2145516b);padding:11px 15px 11px 19px;border-radius:32px;font-size:15px;letter-spacing:.12em;white-space:nowrap;backdrop-filter:blur(9px);transition:opacity .6s,background .2s}
+#tour i{width:17px;height:17px;color:var(--gold)}#tour small{font:14px Roman;color:var(--gold)}
+#auto{top:13%;left:50%;translate:-50% 0;font-size:14px;letter-spacing:.1em}
+#hud.flying #tips,#hud.flying #tour{opacity:0;pointer-events:none}
+#touch{display:none}#guide{top:19%;text-align:center;font-size:13px;translate:-50% 0;color:#fff}#guide span{display:block;background:var(--gold);box-shadow:0 0 0 2px #09516186,0 0 12px var(--gold);width:11px;height:11px;transform:rotate(45deg);margin:0 auto 10px}
+#message{position:fixed;left:50%;top:24%;transform:translateX(-50%);font-size:19px;letter-spacing:.18em;opacity:0;transition:opacity .35s;pointer-events:none;text-align:center;white-space:nowrap;background:linear-gradient(90deg,transparent,#112f40a6 30%,#112f40a6 70%,transparent);padding:10px 56px}
+#message.on{opacity:1}
+#panel,#splash{background:radial-gradient(ellipse at 45% 17%,#274b57ee,transparent),#0c1c25ef;display:grid;place-content:center;backdrop-filter:blur(16px)}
+.close{right:var(--edge);top:var(--low);font-size:28px}
+article{position:relative;width:min(86vw,1000px);max-height:90vh;overflow:auto;touch-action:pan-y;scrollbar-width:thin}
+label{font-size:13px;color:var(--gold);letter-spacing:.22em}
+h1{font-size:40px;letter-spacing:.27em;line-height:1.25;margin:12px 0 18px}
+#map{display:grid;grid-template-columns:1fr minmax(290px,31%);gap:6%;align-items:center}
+.mapView{margin:10px;position:relative;background:#355862;outline:1px solid #f7d6a177;outline-offset:6px;border:1px solid #f7d6a177}
+#chart{position:relative;aspect-ratio:1}#scroll,#pins{position:absolute;width:100%;height:100%;inset:0}
+#player{position:absolute;width:18px;height:23px;clip-path:polygon(50% 0,100% 100%,50% 76%,0 100%);background:#fff;translate:-50% -50%;pointer-events:none}
+#pins button{position:absolute;translate:-50% -50%;display:grid;place-items:center;width:26px;height:26px;border:1px solid #ffde93;border-radius:50%;background:#102937;color:#ffde93;font-size:13px}
+#pins button.active{background:#ffde93;color:#142d37;box-shadow:0 0 0 5px #ffe5b058}
+.side p{font:14px/1.6 Song,serif;color:#d6e5e4;margin:8px 0 16px}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:9px}#list button,.buttons button,.tools button,#filmbar button{border:1px solid #dbebe945;padding:12px 14px;border-radius:4px;letter-spacing:.12em}
+#list button span{font-size:12px;margin-right:7px;color:var(--gold)}#list button.active,.buttons button:hover{background:#e4c68c26;border-color:var(--gold);color:var(--gold)}
+.buttons{display:flex;gap:10px;margin-top:18px}.buttons button{flex:1}.buttons button.primary{color:#102e3a;background:var(--gold)}
+#menu{width:min(710px,86vw)}.layout{display:grid;grid-template-columns:1.18fr 1fr;gap:9%;border-block:1px solid #fff3;padding:18px 0}
+.layout>div>div{display:flex;justify-content:space-between;align-items:center;font-size:15px;min-height:32px}
+.layout b{color:var(--gold);font-size:14px}.settings button{color:var(--gold);padding:5px 0 5px 10px}.settings input{width:95px;accent-color:var(--gold)}
+#splash{background:radial-gradient(ellipse at 44% 4%,#2c5260,transparent 75%),#0d222c;transition:opacity .75s;text-align:center;letter-spacing:.17em}
+#splash h1{font-size:72px;margin:18px 0 24px;text-indent:.27em}
+.rule{border-top:1px solid #ffdfac90;width:190px;justify-self:center}#load{font-size:14px;color:#c2d9dd}
+#filmbar,.tools{position:absolute;bottom:var(--low);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:20px;padding:14px 24px;background:#0b233391;border-radius:5px;backdrop-filter:blur(12px);white-space:nowrap;transition:opacity .45s}
+#filmbar b{position:absolute;top:0;left:0;height:2px;background:var(--gold)}#filmbar small{width:75px;color:var(--gold)}
+#filmbar button,.tools button{padding:7px 14px;font-size:14px}#cinema>div:first-child{position:absolute;inset:0;border-block: max(0px,calc(50vh - 22.35vw)) solid #031017}
+#filmbar.hide,#filmbar.hide button{opacity:0;pointer-events:none}
+@media(max-width:1030px){#tips{font-size:11px;letter-spacing:0}kbd{padding:0 4px}#mode{width:72px;height:72px}#status{gap:10px}#tour{bottom:calc(var(--low) + 85px)}}
+@media(pointer:coarse),(max-width:690px){
+ :root{--low:18px;--edge:18px}#touch{display:block;inset:0}#tips,#mode kbd,#tour kbd,#numbers,#compass,.tools span{display:none}
+ #joy{width:110px;height:110px;bottom:30px;left:27px;border:1px solid #fff9;border-radius:50%;position:absolute;background:#10212d26}
+ #joy div{width:44px;height:44px;position:absolute;top:32px;left:32px;border-radius:50%;background:#fff4;border:1px solid #fff9}
+ #touch button{position:absolute;bottom:33px;right:33px;width:56px;height:56px;font-size:19px;background:#14394466}
+ #touch button:first-of-type{bottom:103px}#touch button:last-child{right:99px;bottom:51px;width:64px;height:64px;color:var(--gold)}
+ #touch{pointer-events:none}#status{left:auto;right:106px;bottom:122px}#mode{width:54px;height:54px}#tour{bottom:22px;font-size:13px;gap:6px;padding:8px 12px}
+ .crest{width:41px;height:41px}#region{gap:8px}#region strong{font-size:18px}#region small{font-size:10px;margin-top:4px}
+ .actions{gap:7px}.actions button{width:34px;height:34px}.actions i{width:18px;height:18px}
+ #filmbar,.tools{font-size:13px;gap:7px;padding:8px}#filmbar button,.tools button{font-size:12px;padding:6px 8px}#message{font-size:15px}
+}
+@media(max-width:700px){
+ #map,.layout{display:block}#map,#menu{width:86vw;max-height:82vh}.mapView{width:64vw;margin:10px auto 23px}.side label{display:none}
+ .side h1{font-size:24px;margin:0}#list{gap:5px}#list button{padding:7px}#desc{font-size:13px;margin:10px 0}.settings{margin-top:18px}
+ .close{width:32px;height:32px;top:12px;right:12px}.buttons button{font-size:14px}
+}
+@media(max-width:510px){#tour{bottom:183px}}
+#customPin{position:absolute;width:13px;height:13px;translate:-50% -50%;background:#ffdda1;box-shadow:0 0 0 3px #413220a8;transform:rotate(45deg);pointer-events:none}
+#pins{cursor:crosshair}.maptip{font-size:12px;letter-spacing:.09em;color:#dddeb9}
+#desc{margin:13px 0 5px}
+@media(max-height:575px) and (min-width:620px){
+ #map{width:min(84vw,175vh);display:grid;grid-template-columns:1fr 47%;gap:4%;max-height:96vh;overflow:auto}
+ .mapView{width:min(82vh,38vw);margin:8px}
+ .side label,#menu label{display:none}
+ .side h1,#menu h1{font-size:22px;margin:2px 0 4px}
+ .side p,#desc,.maptip{font-size:11px;line-height:1.2;margin:4px 0 6px}
+ #list{gap:5px}#list button,.buttons button{font-size:13px;padding:7px 8px}
+ .buttons{margin-top:7px}
+ #menu{max-width:76vw;max-height:94vh}.layout{display:grid;padding:6px 0}.layout>div>div{font-size:12px;min-height:21px}.layout b{font-size:12px}.settings button{padding:2px}
+ .settings{margin-top:0}
+}
+@media(max-width:450px){#region{gap:4px}.actions{gap:5px}#tour{bottom:190px}#filmbar small{font-size:10px;width:auto}}
+@media (orientation:portrait){#cinema>div:first-child{border-block:7vh solid #031017}#filmbar{bottom:2vh}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-label="剑游 · 凌虚 三维飞行世界"></canvas>
+<main id="hud" hidden>
+ <div class="shade"></div>
+ <button id="region" data-act="map" aria-label="山河图">
+   <span class="crest"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26.5" stroke-dasharray="31 6 68 6 50 6"/><path d="M1 37h11l11-12 6 8 10-18 15 22h8M6 42h9l8-10 3 4M22 44l16-23-1 10 4-1 9 12h9M22 47h23M30 51h10M1 33h12m38-3h12M44 15h13m-50 5h9"/><circle cx="24" cy="17" r="3.3" fill="currentColor"/><path d="M29 5l3-4 3 4-3 4zM29 59l3-4 3 4-3 4z" fill="currentColor"/></svg></span>
+   <span><strong id="loc">归云川</strong><small><i></i>山河志　<b id="score">1 / 8</b></small></span>
+ </button>
+ <div id="compass"><div id="ticks"></div><em></em></div>
+ <div class="actions">
+  <button title="山河图  M" aria-label="山河图" data-act="map"><i data-icon="map"></i></button>
+  <button title="留影  P" aria-label="留影" data-act="photo"><i data-icon="camera"></i></button>
+  <button title="声音  K" aria-label="声音" data-act="audio"><i id="sound" data-icon="sound"></i></button>
+  <button title="设置与操作  Esc" aria-label="设置与操作" data-act="menu"><i data-icon="gear"></i></button>
+ </div>
+ <div id="guide"><span></span><b></b></div>
+ <div id="status">
+  <button id="mode" title="切换飞行方式  Q" aria-label="切换飞行方式" data-act="mode">
+    <svg class="gauge" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle id="meter" cx="50" cy="50" r="46" pathLength="100" stroke-dasharray="18 100"/><path d="M1 50l4-3 4 3-4 3zm90 0 4-3 4 3-4 3zM50 0l3 5-3 5-3-5zm0 90 3 5-3 5-3-5z"/></svg>
+    <i id="form" data-icon="blade"></i>
+    <kbd>Q</kbd>
+  </button>
+  <div id="numbers"><strong id="styleName">御剑</strong><div><b id="velocity">0</b><small> m/s</small><span></span><i data-icon="alt"></i><b id="elevation">170</b><small> m</small></div></div>
+ </div>
+ <button data-act="tour" id="tour"><i data-icon="play"></i>一曲伴飞<small>60″</small><kbd>T</kbd></button>
+ <div id="tips">
+ <div><kbd>W A S D</kbd> 飞行　<kbd>空格</kbd> 升　<kbd>C</kbd> 降　<kbd>Shift</kbd> 冲刺</div>
+ <div><i data-icon="mouse"></i> 拖动转向　<kbd>Q</kbd> 切换遁光　<kbd>M</kbd> 山河图</div>
+ </div>
+ <div id="touch"><div id="joy"><div></div></div>
+ <button data-hold="Space" aria-label="上升">升</button><button data-hold="KeyC" aria-label="下降">降</button><button data-hold="Boost" aria-label="冲刺">冲</button></div>
+ <span id="auto" hidden>乘风前行　R</span>
+</main>
+<section id="cinema" hidden><div></div><div id="filmbar"><b></b><span>御风同行</span><small id="time"></small><button data-act="pause" id="pause">暂停</button><button data-act="take">接管飞行</button></div></section>
+<section id="photo" hidden><div class="photoFrame"></div><div class="tools"><b>留影</b><span>拖动环视　滚轮变焦</span><button data-act="model">显隐角色</button><button data-act="save">保存画面</button><button data-act="back">返回</button></div></section>
+<section id="panel" hidden>
+ <article id="map" hidden>
+  <div class="mapView"><div id="chart"><canvas id="scroll" width="768" height="768"></canvas><div id="pins"></div><i id="player"></i></div></div>
+  <div class="side"><label>剑 游　 /　山 河 志</label><h1>山河图</h1><p id="count"></p>
+    <div id="list"></div><p id="desc"></p><small class="maptip">轻点地图空白处可自选落点</small>
+    <div class="buttons"><button data-act="mark" id="mark">指引</button><button class="primary" data-act="go">前往此地</button></div>
+  </div>
+ </article>
+ <article id="menu" hidden>
+  <label>凌 虚　 /　御 风 诀</label><h1>剑游</h1>
+  <div class="layout">
+  <div id="controls"></div>
+  <div class="settings">
+   <div><span>画质</span><button data-act="quality" id="quality"></button></div>
+   <div><span>镜头震动</span><button data-act="shake" id="shake"></button></div>
+   <div><span>同行道友</span><button data-act="friend" id="friend"></button></div>
+   <div><span>视角</span><button data-act="fp" id="fp"></button></div>
+   <div><span>飞行尾迹</span><button data-act="gold" id="gold"></button></div>
+   <div><span>音乐</span><button data-act="music" id="music"></button></div>
+   <div><span>音量</span><input type="range" id="volume" min="0" max="100" aria-label="音量"></div>
+  </div>
+  </div>
+  <div class="buttons"><button data-act="full">全屏</button><button data-act="tour">一曲伴飞</button><button class="primary" data-act="back">继续飞行</button></div>
+ </article>
+ <button class="close" data-act="back" aria-label="关闭">×</button>
+</section>
+<div id="message" role="status"></div>
+<section id="splash"><label>风　起　山　河</label><h1>剑游</h1><span class="rule"></span><p id="load">正在铺展山河</p></section>
+<script>window.JIANYOU={"version":"a2093e2a9a48dd","assets":{"aerial_grass_rockdiff.webp":"./4ae8893aa9f008-aerial_grass_rockdiff.webp","aerial_grass_rocknor_gl.webp":"./bbea7da4387162-aerial_grass_rocknor_gl.webp","biomes.webp":"./2a1e393ef4ac3b-biomes.webp","flight.mp3":"./4c861807c19243-flight.mp3","flora.webp":"./4acd824f2c7e69-flora.webp","leafy_grassdiff.webp":"./6de01805ae96aa-leafy_grassdiff.webp","leafy_grassnor_gl.webp":"./f959637b7e6615-leafy_grassnor_gl.webp","relief.bin":"./6bbf9d04a23959-relief.bin","rock_face_04diff.webp":"./40b51e99ab295d-rock_face_04diff.webp","rock_face_04nor_gl.webp":"./225b4324b4462b-rock_face_04nor_gl.webp","sun.webp":"./561364cd5dba6a-sun.webp"}}</script>
+<script src="./3d35d4025418b9-game.js"></script>
+</body></html>
