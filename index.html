@@ -5,8 +5,8 @@
 <title>剑游 · 凌虚</title>
 <meta name="theme-color" content="#142b34">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23133640'/%3E%3Cpath d='M6 26L14 13L28 4L19 18Z' fill='%23f2dbac'/%3E%3C/svg%3E">
-<style>@font-face{font-family:Song;src:url('./147016afff9493-serif.woff2') format('woff2');font-display:swap}
-@font-face{font-family:Roman;src:url('./bfc79c126ec5ab-letter.woff2') format('woff2');font-display:swap}
+<style>@font-face{font-family:Song;src:url('./565865bd588e8f-serif.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Roman;src:url('./f6cffc08e52ac1-letter.woff2') format('woff2');font-display:swap}
 :root{--gold:#ffe4a9;--paper:#fffaf0;--edge:clamp(22px,3.16vw,80px);--low:clamp(23px,4.1vh,74px)}
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}body{margin:0;overflow:hidden;background:#122a33;touch-action:none;color:var(--paper);font-family:Roman,Song,'SimSun',serif}
@@ -135,14 +135,14 @@ h1{font-size:40px;letter-spacing:.27em;line-height:1.25;margin:12px 0 18px}
  <button data-act="tour" id="tour"><i data-icon="play"></i>一曲伴飞<small>60″</small><kbd>T</kbd></button>
  <div id="tips">
  <div><kbd>W A S D</kbd> 飞行　<kbd>空格</kbd> 升　<kbd>C</kbd> 降　<kbd>Shift</kbd> 冲刺</div>
- <div><i data-icon="mouse"></i> 拖动转向　<kbd>Q</kbd> 切换遁光　<kbd>M</kbd> 山河图</div>
+ <div><i data-icon="mouse"></i> 左键转向　右键环视　<kbd>Q</kbd> 遁光　<kbd>M</kbd> 山河图</div>
  </div>
  <div id="touch"><div id="joy"><div></div></div>
  <button data-hold="Space" aria-label="上升">升</button><button data-hold="KeyC" aria-label="下降">降</button><button data-hold="Boost" aria-label="冲刺">冲</button></div>
  <span id="auto" hidden>乘风前行　R</span>
 </main>
 <section id="cinema" hidden><div></div><div id="filmbar"><b></b><span>御风同行</span><small id="time"></small><button data-act="pause" id="pause">暂停</button><button data-act="take">接管飞行</button></div></section>
-<section id="photo" hidden><div class="photoFrame"></div><div class="tools"><b>留影</b><span>拖动环视　滚轮变焦</span><button data-act="model">显隐角色</button><button data-act="save">保存画面</button><button data-act="back">返回</button></div></section>
+<section id="photo" hidden><div class="photoFrame"></div><div class="tools"><b>留影</b><span>拖动环视　滚轮变焦</span><button id="portrait" title="人像 / 全景　Q" data-act="portrait">人像</button><button data-act="model">显隐角色</button><button data-act="save">保存画面</button><button data-act="back">返回</button></div></section>
 <section id="panel" hidden>
  <article id="map" hidden>
   <div class="mapView"><div id="chart"><canvas id="scroll" width="768" height="768"></canvas><div id="pins"></div><i id="player"></i></div></div>
@@ -171,6 +171,6 @@ h1{font-size:40px;letter-spacing:.27em;line-height:1.25;margin:12px 0 18px}
 </section>
 <div id="message" role="status"></div>
 <section id="splash"><label>风　起　山　河</label><h1>剑游</h1><span class="rule"></span><p id="load">正在铺展山河</p></section>
-<script>window.JIANYOU={"version":"f9b9d992c162e4","assets":{"aerial_grass_rockdiff.webp":"./4ae8893aa9f008-aerial_grass_rockdiff.webp","aerial_grass_rocknor_gl.webp":"./bbea7da4387162-aerial_grass_rocknor_gl.webp","biomes.webp":"./2a1e393ef4ac3b-biomes.webp","flight.mp3":"./4c861807c19243-flight.mp3","flora.webp":"./4acd824f2c7e69-flora.webp","leafy_grassdiff.webp":"./6de01805ae96aa-leafy_grassdiff.webp","leafy_grassnor_gl.webp":"./f959637b7e6615-leafy_grassnor_gl.webp","relief.bin":"./6bbf9d04a23959-relief.bin","rock_face_04diff.webp":"./40b51e99ab295d-rock_face_04diff.webp","rock_face_04nor_gl.webp":"./225b4324b4462b-rock_face_04nor_gl.webp","sun.webp":"./561364cd5dba6a-sun.webp"}}</script>
-<script src="./3d35d4025418b9-game.js"></script>
+<script>window.JIANYOU={"version":"7e62c04dd19382","assets":{"aerial_grass_rockdiff.webp":"./4ae8893aa9f008-aerial_grass_rockdiff.webp","aerial_grass_rocknor_gl.webp":"./bbea7da4387162-aerial_grass_rocknor_gl.webp","basin.webp":"./6e5fe3f85f1413-basin.webp","biomes.webp":"./a9b0abfee113be-biomes.webp","canopy.webp":"./4f0f3ecf42b876-canopy.webp","flight.mp3":"./4c861807c19243-flight.mp3","flora.webp":"./5e77e30bd96a9e-flora.webp","leafy_grassdiff.webp":"./6de01805ae96aa-leafy_grassdiff.webp","leafy_grassnor_gl.webp":"./f959637b7e6615-leafy_grassnor_gl.webp","relief.bin":"./47316b72dfef6f-relief.bin","rock_face_04diff.webp":"./40b51e99ab295d-rock_face_04diff.webp","rock_face_04nor_gl.webp":"./225b4324b4462b-rock_face_04nor_gl.webp","sprigs.webp":"./35cc3ce4a81c48-sprigs.webp","sun.webp":"./323ce2d085fac3-sun.webp"}}</script>
+<script src="./1f1763d3af0d94-game.js"></script>
 </body></html>
