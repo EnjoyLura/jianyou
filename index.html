@@ -5,7 +5,7 @@
 <title>剑游 · 凌虚</title>
 <meta name="theme-color" content="#142b34">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23133640'/%3E%3Cpath d='M6 26L14 13L28 4L19 18Z' fill='%23f2dbac'/%3E%3C/svg%3E">
-<style>@font-face{font-family:Song;src:url('./d4beb131f05cdb-serif.woff2') format('woff2');font-display:swap}
+<style>@font-face{font-family:Song;src:url('./0fa0935533b408-serif.woff2') format('woff2');font-display:swap}
 @font-face{font-family:Roman;src:url('./1b2de102aa3849-letter.woff2') format('woff2');font-display:swap}
 :root{--gold:#ffe4a9;--paper:#fffaf0;--edge:clamp(22px,3.16vw,80px);--low:clamp(23px,4.1vh,74px)}
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -85,14 +85,26 @@ h1{font-size:40px;letter-spacing:.27em;line-height:1.25;margin:12px 0 18px}
  #filmbar,.tools{font-size:13px;gap:7px;padding:8px}#filmbar button,.tools button{font-size:12px;padding:6px 8px}#message{font-size:15px}
 }
 @media(max-width:700px){
- #map,.layout{display:block}#map,#menu{width:86vw;max-height:82vh}.mapView{width:64vw;margin:10px auto 23px}.side label{display:none}
+ #map,.layout{display:block}#map,#menu{width:86vw;max-height:82vh}
+ #map{max-height:90vh}.mapView{width:min(64vw,clamp(126px,90vh - 446px,355px));margin:10px auto 23px}
+ #map .buttons{margin-top:12px}.side label{display:none}
  .side h1{font-size:24px;margin:0}#list{gap:5px}#list button{padding:7px}#desc{font-size:13px;margin:10px 0}.settings{margin-top:18px}
  .close{width:32px;height:32px;top:12px;right:12px}.buttons button{font-size:14px}
+}
+@media(max-width:700px) and (max-height:720px){
+ .mapView{width:min(61vw,clamp(122px,90vh - 370px,280px));margin:9px auto 16px}
+ .side h1{font-size:21px}.side p,#desc{font-size:12px;margin:5px 0}
+ #list button,#map .buttons button{font-size:14px;padding:6px 3px}
 }
 @media(max-width:510px){#tour{bottom:183px}}
 #customPin{position:absolute;width:13px;height:13px;translate:-50% -50%;background:#ffdda1;box-shadow:0 0 0 3px #413220a8;transform:rotate(45deg);pointer-events:none}
 #pins{cursor:crosshair}.maptip{font-size:12px;letter-spacing:.09em;color:#dddeb9}
 #desc{margin:13px 0 5px}
+#airways{display:flex;align-items:center;margin-top:9px;border-block:1px solid #bdceca42}
+#airways button{flex:1;padding:8px 0;font-size:14px;letter-spacing:.18em;color:#bff4eb}
+#airways button:hover{background:#a3dbce1c;color:var(--gold)}
+#airways span{height:15px;width:1px;background:#d5e3de61}
+@media(max-height:560px){#airways{margin-top:3px}#airways button{padding:4px 0;font-size:12px}}
 @media(max-height:575px) and (min-width:620px){
  #map{width:min(84vw,175vh);display:grid;grid-template-columns:1fr 47%;gap:4%;max-height:96vh;overflow:auto}
  .mapView{width:min(82vh,38vw);margin:8px}
@@ -100,7 +112,7 @@ h1{font-size:40px;letter-spacing:.27em;line-height:1.25;margin:12px 0 18px}
  .side h1,#menu h1{font-size:22px;margin:2px 0 4px}
  .side p,#desc,.maptip{font-size:11px;line-height:1.2;margin:4px 0 6px}
  #list{gap:5px}#list button,.buttons button{font-size:13px;padding:7px 8px}
- .buttons{margin-top:7px}
+ #map .buttons{margin-top:7px}
  #menu{max-width:76vw;max-height:94vh}.layout{display:grid;padding:6px 0}.layout>div>div{font-size:12px;min-height:21px}.layout b{font-size:12px}.settings button{padding:2px}
  .settings{margin-top:0}
 }
@@ -249,7 +261,8 @@ h1{font-size:40px;letter-spacing:.27em;line-height:1.25;margin:12px 0 18px}
  <article id="map" hidden>
   <div class="mapView"><div id="chart"><canvas id="scroll" width="768" height="768"></canvas><div id="pins"></div><i id="player"></i></div></div>
   <div class="side"><label>剑 游　 /　山 河 志</label><h1>山河图</h1><p id="count"></p>
-    <div id="list"></div><p id="desc"></p><small class="maptip">轻点地图空白处可自选落点</small>
+    <div id="list"></div><p id="desc"></p><small id="maptip" class="maptip">轻点地图空白处可自选落点</small>
+    <div id="airways" hidden><button data-act="skim">掠云起点</button><span></span><button data-act="rise">云下起点</button></div>
     <div class="buttons"><button data-act="mark" id="mark">指引</button><button class="primary" data-act="go">前往此地</button></div>
   </div>
  </article>
@@ -288,6 +301,6 @@ h1{font-size:40px;letter-spacing:.27em;line-height:1.25;margin:12px 0 18px}
 </section>
 <div id="message" role="status"></div>
 <section id="splash"><label>风　起　山　河</label><h1>剑游</h1><span class="rule"></span><p id="load">正在铺展山河</p></section>
-<script>window.JIANYOU={"version":"928e562b50f9db","assets":{"aerial_grass_rockdiff.webp":"./4ae8893aa9f008-aerial_grass_rockdiff.webp","aerial_grass_rocknor_gl.webp":"./bbea7da4387162-aerial_grass_rocknor_gl.webp","basin.webp":"./6e5fe3f85f1413-basin.webp","biomes.webp":"./a9b0abfee113be-biomes.webp","canopy.webp":"./592ec1a8c854c1-canopy.webp","flight.mp3":"./4c861807c19243-flight.mp3","flora.webp":"./5e77e30bd96a9e-flora.webp","leafy_grassdiff.webp":"./6de01805ae96aa-leafy_grassdiff.webp","leafy_grassnor_gl.webp":"./f959637b7e6615-leafy_grassnor_gl.webp","relief.bin":"./47316b72dfef6f-relief.bin","rock_face_04diff.webp":"./40b51e99ab295d-rock_face_04diff.webp","rock_face_04nor_gl.webp":"./225b4324b4462b-rock_face_04nor_gl.webp","sprigs.webp":"./6649aecca11420-sprigs.webp","sun.webp":"./323ce2d085fac3-sun.webp"}}</script>
-<script src="./f5e8aa70d0ad27-game.js"></script>
+<script>window.JIANYOU={"version":"1d677275520efb","assets":{"aerial_grass_rockdiff.webp":"./4ae8893aa9f008-aerial_grass_rockdiff.webp","aerial_grass_rocknor_gl.webp":"./bbea7da4387162-aerial_grass_rocknor_gl.webp","basin.webp":"./6e5fe3f85f1413-basin.webp","biomes.webp":"./a9b0abfee113be-biomes.webp","canopy.webp":"./592ec1a8c854c1-canopy.webp","flight.mp3":"./4c861807c19243-flight.mp3","flora.webp":"./5e77e30bd96a9e-flora.webp","leafy_grassdiff.webp":"./6de01805ae96aa-leafy_grassdiff.webp","leafy_grassnor_gl.webp":"./f959637b7e6615-leafy_grassnor_gl.webp","relief.bin":"./47316b72dfef6f-relief.bin","rock_face_04diff.webp":"./40b51e99ab295d-rock_face_04diff.webp","rock_face_04nor_gl.webp":"./225b4324b4462b-rock_face_04nor_gl.webp","sprigs.webp":"./6649aecca11420-sprigs.webp","sun.webp":"./323ce2d085fac3-sun.webp"}}</script>
+<script src="./67e2cc6d0f7dae-game.js"></script>
 </body></html>
