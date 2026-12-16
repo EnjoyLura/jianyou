@@ -5,13 +5,13 @@
 <title>剑游 · 凌虚</title>
 <meta name="theme-color" content="#142b34">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23133640'/%3E%3Cpath d='M6 26L14 13L28 4L19 18Z' fill='%23f2dbac'/%3E%3C/svg%3E">
-<link rel="preload" as="script" href="./5aae811db2f1d5-game.js">
+<link rel="preload" as="script" href="./2260468f6c4261-game.js">
 <link rel="preload" as="fetch" crossorigin="anonymous" href="./47316b72dfef6f-relief.bin">
 <link rel="preload" as="image" href="./592ec1a8c854c1-canopy.webp">
 <link rel="preload" as="image" href="./323ce2d085fac3-sun.webp">
 <link rel="preload" as="image" href="./6e5fe3f85f1413-basin.webp">
 <link rel="preload" as="image" href="./a9b0abfee113be-biomes.webp">
-<style>@font-face{font-family:Song;src:url('./7ca9e86b1e5966-serif.woff2') format('woff2');font-display:swap}
+<style>@font-face{font-family:Song;src:url('./cd9c5d373770d1-serif.woff2') format('woff2');font-display:swap}
 @font-face{font-family:Roman;src:url('./1b2de102aa3849-letter.woff2') format('woff2');font-display:swap}
 :root{--gold:#ffe4a9;--paper:#fffaf0;--edge:clamp(22px,3.16vw,80px);--low:clamp(23px,4.1vh,74px)}
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -126,7 +126,8 @@ h1{font-size:40px;letter-spacing:.27em;line-height:1.25;margin:12px 0 18px}
 @media (orientation:portrait){#cinema>div:first-child{border-block:7vh solid #031017}#filmbar{bottom:2vh}}
 
 /* Time of day, spirit and entry titles */
-#clock{right:calc(var(--edge) + 4 * (42px + clamp(12px,1.02vw,24px)) + 4px);top:calc(var(--low) + 5px);height:40px;display:flex;align-items:center;gap:9px;letter-spacing:.12em;white-space:nowrap}
+#skyControls{right:calc(var(--edge) + 5 * (42px + clamp(12px,1.02vw,24px)) + 4px);top:calc(var(--low) + 5px);display:flex;gap:14px;align-items:center}
+#clock,#weather{height:40px;display:flex;align-items:center;gap:9px;letter-spacing:.12em;white-space:nowrap}
 #clock i,.hourSeal i{color:var(--gold);filter:drop-shadow(0 0 3px #09223298);width:21px;height:21px}
 #clock span{font-size:14px}#clock b{letter-spacing:.055em;min-width:49px;text-align:left;font-size:16px}
 #status{gap:15px}#numbers strong{line-height:1.15}#numbers div{margin-top:3px}
@@ -164,10 +165,18 @@ h1{font-size:40px;letter-spacing:.27em;line-height:1.25;margin:12px 0 18px}
 #hours button{letter-spacing:.12em;font-size:14px}
 .hourSeal strong{font-size:23px;letter-spacing:.18em}.hourSeal b{color:var(--gold);font-size:24px;letter-spacing:.05em}
 .hourSeal i{width:27px;height:27px}
-#look,.done{padding:7px 16px;border:1px solid #fbe1a785;color:var(--gold);border-radius:5px}
-#look:hover,.done:hover{background:#fff0b61f}
+.sights{display:flex;gap:8px;white-space:nowrap}
+.sights button,.done{padding:7px 16px;border:1px solid #fbe1a785;color:var(--gold);border-radius:5px}
+.sights button:hover,.done:hover{background:#fff0b61f}
 .spectrum{position:relative;margin:13px 2px 10px;height:28px;touch-action:none}
-.spectrum:before{content:"";position:absolute;top:11px;left:3px;right:3px;height:6px;border-radius:8px;background:linear-gradient(90deg,#4d5e95,#9a94c4 19%,#ffb78f 25%,#ffefcb 31%,#96deff 43%,#6bcdfb 59%,#ffe3ac 71%,#ff9463 75%,#a17ea1 80%,#515f97)}
+.spectrum:before{content:"";position:absolute;top:11px;left:3px;right:3px;height:6px;border-radius:8px;
+ /* Keep the ten stops in three small ramps to avoid a long shader
+    compilation the first time the dial opens on some GPUs. */
+ background:
+   linear-gradient(90deg,#4d5e95,#9a94c4 61.29%,#ffb78f 80.645%,#ffefcb) left/31% 100% no-repeat,
+   linear-gradient(90deg,#ffefcb,#96deff 30%,#6bcdfb 70%,#ffe3ac) 51.6667%/40% 100% no-repeat,
+   linear-gradient(90deg,#ffe3ac,#ff9463 13.793%,#a17ea1 31.034%,#515f97) right/29% 100% no-repeat #ffefcb
+}
 #scrub{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;appearance:none;background:transparent;cursor:pointer;touch-action:none}
 #scrub::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:#fff5d2;border:2px solid #665039;box-shadow:0 0 0 1px #fff8d7,0 0 11px #fff1c6}
 #scrub::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff5d2;border:2px solid #665039;box-shadow:0 0 0 1px #fff8d7,0 0 11px #fff1c6}
@@ -180,10 +189,12 @@ h1{font-size:40px;letter-spacing:.27em;line-height:1.25;margin:12px 0 18px}
 #flow[aria-pressed=true] i{background:#3f959a}#flow[aria-pressed=true] i:before{transform:translateX(13px);background:#fff5ce}
 #rate{padding:7px 6px;color:#f2dcad}#rate:disabled{opacity:.53;cursor:default}
 #hours .done{margin-left:auto;background:var(--gold);color:#15313c}#hours .done:hover{background:#fff4cf}
-@media(max-width:1120px){#clock{right:var(--edge);top:calc(var(--low) + 51px)}#status{gap:10px}}
+@media(max-width:1520px){#skyControls{right:var(--edge);top:calc(var(--low) + 51px)}}
+@media(max-width:1120px){#status{gap:10px}}
 @media(pointer:coarse),(max-width:690px){
  #locksetting{display:none}
- #clock{top:calc(var(--low) + 40px);height:30px;gap:6px}
+ #skyControls{right:var(--edge);top:calc(var(--low) + 40px);gap:10px}
+ #clock,#weather{height:30px;gap:6px}
  #clock i{width:16px;height:16px}#clock b,#clock span{font-size:12px}#clock b{min-width:36px}
  .telemetry{position:fixed;left:29px;bottom:154px}
  #spirit{margin:0;gap:5px;font-size:11px;letter-spacing:.08em}
@@ -208,7 +219,13 @@ h1{font-size:40px;letter-spacing:.27em;line-height:1.25;margin:12px 0 18px}
  .spectrum{margin:3px 2px}.hourSeal strong,.hourSeal b{font-size:18px}
  #panel.preview{padding-bottom:9px}
 }
+@media(max-width:410px){
+ #hours header,.hourSeal,.sights{gap:6px}
+ #hours .sights button{padding:8px 10px;letter-spacing:.06em}
+}
 @media(max-width:355px){
+ .hourSeal strong,.hourSeal b{font-size:17px}
+ #hours .sights button{padding-inline:8px}
  #region .crest{display:none}
  #hours footer{gap:2px}
  #hours #rate,#hours #flow,#hours .done{font-size:11px}
@@ -244,6 +261,60 @@ h1{font-size:40px;letter-spacing:.27em;line-height:1.25;margin:12px 0 18px}
 }
 @media(prefers-reduced-motion:reduce){#arrival{animation-name:fadeRegion}.reserve .charge:after{animation:none!important}}
 @keyframes fadeRegion{0%,100%{opacity:0}10%,83%{opacity:1}}
+
+/* The sky strip stays together when the camera toolbar wraps. */
+#weather{position:relative;gap:7px;font-size:14px;padding-left:14px}
+#weather:before{content:"";position:absolute;left:0;height:14px;border-left:1px solid #fff7}
+#weather i,#weatherChoices i{width:20px;height:20px;color:var(--gold);filter:drop-shadow(0 1px 2px #102d35ab)}
+#clock{position:relative}
+#clock:after,#weather:after,#weatherChoices button:after{content:"";position:absolute;inset:auto 0 1px 0;height:1px;border-radius:2px;opacity:0;transition:opacity .35s;background:linear-gradient(90deg,var(--gold) var(--turn),#f7fbff35 var(--turn))}
+#clock:after{bottom:3px}#weather:after{left:14px;bottom:3px}
+#clock.changing:after,#weather.changing:after,#weatherChoices.changing [aria-pressed=true]:after{opacity:1}
+#weatherChoices{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+#weatherChoices button{position:relative;display:flex;justify-content:center;align-items:center;gap:10px;padding:9px 0;border:1px solid #d4e3e832;border-radius:4px}
+#weatherChoices button[aria-pressed=true],#weatherChoices button:hover{border-color:#f5d095c9;background:linear-gradient(130deg,#e9b45c28,#fff2bf0f);color:var(--gold)}
+#weatherChoices button:not([aria-pressed=true]) i{color:#dfedf3}
+#record[aria-pressed=true],#filmRecord[aria-pressed=true]{background:#43182396;border-color:#ffb7a4;color:#ffae99}
+#filmRecord{padding:7px 10px}#filmRecord i{width:20px;height:20px}
+#recordTimer,#clipNote{position:fixed;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:7px 15px;border:1px solid #f6e9d16b;border-radius:22px;backdrop-filter:blur(10px);box-shadow:0 2px 8px #0b212b2b;background:#0c2536da;color:#fffaf0;font-size:14px;letter-spacing:.07em;white-space:nowrap}
+#recordTimer{top:calc(var(--low) + 56px);font-variant-numeric:tabular-nums}
+#recordTimer i{width:8px;height:8px;background:#ff7c6b;border-radius:100%;box-shadow:0 0 7px #ff705936}
+#recordTimer b{min-width:41px;letter-spacing:.08em}
+#recordTimer span{color:#ffe1cc;font-size:12px;border-left:1px solid #fff4;padding-left:10px}
+#recordTimer.paused i{background:#ffdd94}#recordTimer:hover{border-color:#fff7eb}
+#recordTimer.inMenu{top:10px}#clipNote{top:calc(var(--low) + 59px);width:max-content;max-width:95vw;pointer-events:none}
+#clipNote a,#lastClip a{pointer-events:auto;color:var(--gold);text-underline-offset:3px}#clipNote a{display:inline-block;padding:2px 0}
+#captureQuality:disabled{color:#d0b88f;cursor:default}
+#menu .layout>div>div{min-height:29px}
+@media(min-width:900px) and (max-height:839px){
+ #menu{max-height:94vh}
+ #menu h1{font-size:30px;margin:8px 0 12px}
+ #menu .layout{padding:12px 0}
+ #menu .layout>div>div{min-height:clamp(21px,3.7vh,28px)}
+ #menu .buttons{margin-top:12px}
+}
+@media(pointer:coarse),(max-width:690px){
+ #weather{font-size:12px;padding-left:10px;gap:5px}#weather i{width:17px;height:17px}
+ #weather:after{left:10px;bottom:0}
+ #recordTimer,#clipNote{font-size:12px;gap:7px;padding:6px 11px}
+ #recordTimer{top:var(--low)}#recordTimer b{min-width:36px}
+ #menu .layout>div>div{min-height:26px}
+ #filmRecord{padding:6px 7px}#filmRecord i{width:16px;height:16px}
+}
+@media(max-width:610px){
+ #weatherChoices{gap:5px;margin-top:7px}#weatherChoices button{gap:5px;padding:8px 0}#weatherChoices i{width:17px;height:17px}
+ #recordTimer{top:calc(var(--low) + 79px)}#clipNote{top:calc(var(--low) + 80px);white-space:normal}
+ #clipNote a{white-space:nowrap}
+ #filmbar{max-width:98vw;gap:6px}#filmbar button{letter-spacing:.03em;padding:7px}
+ #filmbar>span{display:none}
+}
+@media(max-height:575px) and (min-width:620px){
+ #menu .layout>div>div{min-height:21px}
+}
+@media(max-height:490px){
+ #weatherChoices button{padding:5px 0}#weatherChoices{margin-top:7px}
+ #weatherChoices i{width:15px;height:15px}
+}
 </style>
 </head>
 <body>
@@ -255,9 +326,14 @@ h1{font-size:40px;letter-spacing:.27em;line-height:1.25;margin:12px 0 18px}
    <span><strong id="loc">归云川</strong><small><i></i>山河志　<b id="score">1 / 8</b></small></span>
  </button>
  <div id="compass"><div id="ticks"></div><em></em></div>
- <button id="clock" data-act="hours" title="天时  Y　切换时刻  G" aria-label="调整天时">
+ <div id="skyControls">
+ <button id="clock" data-act="hours" title="天时  Y　切换时辰  G" aria-label="调整天时" aria-keyshortcuts="Y G">
    <i id="skyIcon" data-icon="sun"></i><span id="shichen">未时</span><b id="hour">14:10</b>
  </button>
+ <button id="weather" data-act="weather" title="切换天气  N" aria-label="切换天气" aria-keyshortcuts="N">
+   <i id="weatherIcon"></i><span id="weatherName">晴天</span>
+ </button>
+ </div>
  <div id="arrival" role="status" aria-live="polite" hidden>
    <div class="arrivingName"><span></span><strong id="zoneName"></strong><span></span></div>
    <div class="verse"><i></i><small id="verse"></small><i></i></div>
@@ -265,6 +341,7 @@ h1{font-size:40px;letter-spacing:.27em;line-height:1.25;margin:12px 0 18px}
  <div class="actions">
   <button title="山河图  M" aria-label="山河图" data-act="map"><i data-icon="map"></i></button>
   <button title="留影  P" aria-label="留影" data-act="photo"><i data-icon="camera"></i></button>
+  <button id="record" data-act="record" title="开始录屏  F9" aria-label="开始录屏" aria-keyshortcuts="F9"><i data-icon="video"></i></button>
   <button title="声音  K" aria-label="声音" data-act="audio"><i id="sound" data-icon="sound"></i></button>
   <button title="设置与操作  Esc" aria-label="设置与操作" data-act="menu"><i data-icon="gear"></i></button>
  </div>
@@ -290,7 +367,7 @@ h1{font-size:40px;letter-spacing:.27em;line-height:1.25;margin:12px 0 18px}
  <button data-hold="Space" aria-label="上升">升</button><button data-hold="KeyC" aria-label="下降">降</button><button data-hold="Boost" aria-label="冲刺">冲</button></div>
  <span id="auto" hidden>乘风前行　R</span>
 </main>
-<section id="cinema" hidden><div></div><div id="filmbar"><b></b><span>御风同行</span><small id="time"></small><button data-act="pause" id="pause">暂停</button><button data-act="take">接管飞行</button></div></section>
+<section id="cinema" hidden><div></div><div id="filmbar"><b></b><span>御风同行</span><small id="time"></small><button data-act="record" id="filmRecord" aria-label="开始录屏" title="录屏  F9"><i data-icon="video"></i></button><button data-act="pause" id="pause">暂停</button><button data-act="take">接管飞行</button></div></section>
 <section id="photo" hidden><div class="photoFrame"></div><div class="tools"><b>留影</b><span>拖动环视　滚轮变焦</span><button id="portrait" title="人像 / 全景　Q" data-act="portrait">人像</button><button data-act="model">显隐角色</button><button data-act="save">保存画面</button><button data-act="back">返回</button></div></section>
 <section id="panel" hidden>
  <article id="map" hidden>
@@ -304,10 +381,14 @@ h1{font-size:40px;letter-spacing:.27em;line-height:1.25;margin:12px 0 18px}
  <article id="hours" hidden aria-label="天时">
    <header>
     <div class="hourSeal"><i id="disk" data-icon="sun"></i><strong id="timeOfDay">未时</strong><b id="dial">14:10</b></div>
-    <button data-act="look" id="look" title="将视角转向太阳或月亮">望日</button>
+    <div class="sights">
+     <button data-act="rainbow" id="rainbow" title="转向雨后彩虹" hidden>观虹</button>
+     <button data-act="look" id="look" title="将视角转向太阳或月亮">望日</button>
+    </div>
    </header>
    <div class="spectrum"><input type="range" id="scrub" min="0" max="1439" step="1" value="850" aria-label="一天中的时刻"></div>
    <div id="moments"></div>
+   <div id="weatherChoices" role="group" aria-label="选择天气"></div>
    <footer>
     <button id="flow" data-act="flow"><i></i><span id="passTime">昼夜流转</span></button>
     <button id="rate" data-act="rate" title="调整时间流速">一昼夜 30 分钟</button>
@@ -320,6 +401,8 @@ h1{font-size:40px;letter-spacing:.27em;line-height:1.25;margin:12px 0 18px}
   <div id="controls"></div>
   <div class="settings">
    <div><span>画质</span><button data-act="quality" id="quality"></button></div>
+   <div><span>录屏上限</span><button data-act="captureQuality" id="captureQuality" title="不放大原始游戏画面，下一段录屏生效"></button></div>
+   <div id="lastClip" hidden><span>最近录屏</span><a id="downloadClip" download>再次保存</a></div>
    <div id="locksetting"><span>自动锁定鼠标</span><button data-act="lock" id="lock"></button></div>
    <div><span>天时</span><button data-act="hours" id="setHours"></button></div>
    <div><span>镜头震动</span><button data-act="shake" id="shake"></button></div>
@@ -334,8 +417,12 @@ h1{font-size:40px;letter-spacing:.27em;line-height:1.25;margin:12px 0 18px}
  </article>
  <button class="close" data-act="back" aria-label="关闭">×</button>
 </section>
+<button id="recordTimer" data-act="record" title="结束录屏并保存  F9" aria-label="结束录屏并保存" hidden>
+  <i></i><b>00:00</b><span>停止</span>
+</button>
+<div id="clipNote" role="status" aria-live="polite" hidden><span></span><a hidden download>再次保存</a></div>
 <div id="message" role="status"></div>
 <section id="splash"><label>风　起　山　河</label><h1>剑游</h1><span class="rule"></span><p id="load">正在铺展山河</p></section>
-<script>window.JIANYOU={"version":"04dabf3adc4d9d","assets":{"aerial_grass_rockdiff.webp":"./4ae8893aa9f008-aerial_grass_rockdiff.webp","aerial_grass_rocknor_gl.webp":"./bbea7da4387162-aerial_grass_rocknor_gl.webp","basin.webp":"./6e5fe3f85f1413-basin.webp","biomes.webp":"./a9b0abfee113be-biomes.webp","canopy.webp":"./592ec1a8c854c1-canopy.webp","flight.mp3":"./4c861807c19243-flight.mp3","flora.webp":"./5e77e30bd96a9e-flora.webp","leafy_grassdiff.webp":"./6de01805ae96aa-leafy_grassdiff.webp","leafy_grassnor_gl.webp":"./f959637b7e6615-leafy_grassnor_gl.webp","relief.bin":"./47316b72dfef6f-relief.bin","rock_face_04diff.webp":"./40b51e99ab295d-rock_face_04diff.webp","rock_face_04nor_gl.webp":"./225b4324b4462b-rock_face_04nor_gl.webp","sprigs.webp":"./6649aecca11420-sprigs.webp","sun.webp":"./323ce2d085fac3-sun.webp"}}</script>
-<script src="./5aae811db2f1d5-game.js"></script>
+<script>window.JIANYOU={"version":"e6689a8c1b305a","assets":{"aerial_grass_rockdiff.webp":"./4ae8893aa9f008-aerial_grass_rockdiff.webp","aerial_grass_rocknor_gl.webp":"./bbea7da4387162-aerial_grass_rocknor_gl.webp","basin.webp":"./6e5fe3f85f1413-basin.webp","biomes.webp":"./a9b0abfee113be-biomes.webp","canopy.webp":"./592ec1a8c854c1-canopy.webp","flight.mp3":"./4c861807c19243-flight.mp3","flora.webp":"./5e77e30bd96a9e-flora.webp","leafy_grassdiff.webp":"./6de01805ae96aa-leafy_grassdiff.webp","leafy_grassnor_gl.webp":"./f959637b7e6615-leafy_grassnor_gl.webp","relief.bin":"./47316b72dfef6f-relief.bin","rock_face_04diff.webp":"./40b51e99ab295d-rock_face_04diff.webp","rock_face_04nor_gl.webp":"./225b4324b4462b-rock_face_04nor_gl.webp","sprigs.webp":"./6649aecca11420-sprigs.webp","sun.webp":"./323ce2d085fac3-sun.webp"}}</script>
+<script src="./2260468f6c4261-game.js"></script>
 </body></html>
