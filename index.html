@@ -5,13 +5,13 @@
 <title>剑游 · 凌虚</title>
 <meta name="theme-color" content="#142b34">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23133640'/%3E%3Cpath d='M6 26L14 13L28 4L19 18Z' fill='%23f2dbac'/%3E%3C/svg%3E">
-<link rel="preload" as="script" href="./2260468f6c4261-game.js">
+<link rel="preload" as="script" href="./95b9066aeb5972-game.js">
 <link rel="preload" as="fetch" crossorigin="anonymous" href="./47316b72dfef6f-relief.bin">
 <link rel="preload" as="image" href="./592ec1a8c854c1-canopy.webp">
 <link rel="preload" as="image" href="./323ce2d085fac3-sun.webp">
 <link rel="preload" as="image" href="./6e5fe3f85f1413-basin.webp">
 <link rel="preload" as="image" href="./a9b0abfee113be-biomes.webp">
-<style>@font-face{font-family:Song;src:url('./cd9c5d373770d1-serif.woff2') format('woff2');font-display:swap}
+<style>@font-face{font-family:Song;src:url('./4e9a4fdacccb70-serif.woff2') format('woff2');font-display:swap}
 @font-face{font-family:Roman;src:url('./1b2de102aa3849-letter.woff2') format('woff2');font-display:swap}
 :root{--gold:#ffe4a9;--paper:#fffaf0;--edge:clamp(22px,3.16vw,80px);--low:clamp(23px,4.1vh,74px)}
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -327,10 +327,10 @@ h1{font-size:40px;letter-spacing:.27em;line-height:1.25;margin:12px 0 18px}
  </button>
  <div id="compass"><div id="ticks"></div><em></em></div>
  <div id="skyControls">
- <button id="clock" data-act="hours" title="天时  Y　切换时辰  G" aria-label="调整天时" aria-keyshortcuts="Y G">
+ <button id="clock" data-act="next" title="下一时辰  Y / G" aria-label="切换到下一时辰" aria-keyshortcuts="Y G">
    <i id="skyIcon" data-icon="sun"></i><span id="shichen">未时</span><b id="hour">14:10</b>
  </button>
- <button id="weather" data-act="weather" title="切换天气  N" aria-label="切换天气" aria-keyshortcuts="N">
+ <button id="weather" data-act="weather" title="下一种天气  N" aria-label="切换到下一种天气" aria-keyshortcuts="N">
    <i id="weatherIcon"></i><span id="weatherName">晴天</span>
  </button>
  </div>
@@ -404,7 +404,7 @@ h1{font-size:40px;letter-spacing:.27em;line-height:1.25;margin:12px 0 18px}
    <div><span>录屏上限</span><button data-act="captureQuality" id="captureQuality" title="不放大原始游戏画面，下一段录屏生效"></button></div>
    <div id="lastClip" hidden><span>最近录屏</span><a id="downloadClip" download>再次保存</a></div>
    <div id="locksetting"><span>自动锁定鼠标</span><button data-act="lock" id="lock"></button></div>
-   <div><span>天时</span><button data-act="hours" id="setHours"></button></div>
+   <div><span>天时与天气</span><button data-act="hours" id="setHours" aria-label="手动调整天时与天气"></button></div>
    <div><span>镜头震动</span><button data-act="shake" id="shake"></button></div>
    <div><span>同行道友</span><button data-act="friend" id="friend"></button></div>
    <div><span>视角</span><button data-act="fp" id="fp"></button></div>
@@ -423,6 +423,6 @@ h1{font-size:40px;letter-spacing:.27em;line-height:1.25;margin:12px 0 18px}
 <div id="clipNote" role="status" aria-live="polite" hidden><span></span><a hidden download>再次保存</a></div>
 <div id="message" role="status"></div>
 <section id="splash"><label>风　起　山　河</label><h1>剑游</h1><span class="rule"></span><p id="load">正在铺展山河</p></section>
-<script>window.JIANYOU={"version":"e6689a8c1b305a","assets":{"aerial_grass_rockdiff.webp":"./4ae8893aa9f008-aerial_grass_rockdiff.webp","aerial_grass_rocknor_gl.webp":"./bbea7da4387162-aerial_grass_rocknor_gl.webp","basin.webp":"./6e5fe3f85f1413-basin.webp","biomes.webp":"./a9b0abfee113be-biomes.webp","canopy.webp":"./592ec1a8c854c1-canopy.webp","flight.mp3":"./4c861807c19243-flight.mp3","flora.webp":"./5e77e30bd96a9e-flora.webp","leafy_grassdiff.webp":"./6de01805ae96aa-leafy_grassdiff.webp","leafy_grassnor_gl.webp":"./f959637b7e6615-leafy_grassnor_gl.webp","relief.bin":"./47316b72dfef6f-relief.bin","rock_face_04diff.webp":"./40b51e99ab295d-rock_face_04diff.webp","rock_face_04nor_gl.webp":"./225b4324b4462b-rock_face_04nor_gl.webp","sprigs.webp":"./6649aecca11420-sprigs.webp","sun.webp":"./323ce2d085fac3-sun.webp"}}</script>
-<script src="./2260468f6c4261-game.js"></script>
+<script>window.JIANYOU={"version":"d4e049e2b0db05","assets":{"aerial_grass_rockdiff.webp":"./4ae8893aa9f008-aerial_grass_rockdiff.webp","aerial_grass_rocknor_gl.webp":"./bbea7da4387162-aerial_grass_rocknor_gl.webp","basin.webp":"./6e5fe3f85f1413-basin.webp","biomes.webp":"./a9b0abfee113be-biomes.webp","canopy.webp":"./592ec1a8c854c1-canopy.webp","flight.mp3":"./4c861807c19243-flight.mp3","flora.webp":"./5e77e30bd96a9e-flora.webp","leafy_grassdiff.webp":"./6de01805ae96aa-leafy_grassdiff.webp","leafy_grassnor_gl.webp":"./f959637b7e6615-leafy_grassnor_gl.webp","relief.bin":"./47316b72dfef6f-relief.bin","rock_face_04diff.webp":"./40b51e99ab295d-rock_face_04diff.webp","rock_face_04nor_gl.webp":"./225b4324b4462b-rock_face_04nor_gl.webp","sprigs.webp":"./6649aecca11420-sprigs.webp","sun.webp":"./323ce2d085fac3-sun.webp"}}</script>
+<script src="./95b9066aeb5972-game.js"></script>
 </body></html>
